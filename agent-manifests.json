@@ -1,3 +1,39 @@
 {
-  "manifests": []
+  "manifests": [
+    {
+      "manifestVersion": 1,
+      "id": "doubao",
+      "label": "豆包",
+      "sourceFormat": "doubao-trajectory-jsonl",
+      "engine": "jsonl",
+      "detect": {
+        "dirs": [
+          "~/AppData/Local/Doubao/User Data/coding/snapshot",
+          "~/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.sessions",
+          "~/Library/Application Support/Doubao/User Data/coding/snapshot"
+        ]
+      },
+      "source": {
+        "root": "~/AppData/Local/Doubao/User Data/Default/.doubao/agent_mode/workspace/.sessions",
+        "ext": ".jsonl"
+      },
+      "session": {
+        "id": "tool_calls.0.id",
+        "cwd": "tool_calls.0.function.arguments.path"
+      },
+      "rules": [
+        { "when": { "tool_calls.0.type": "function" }, "role": "tool", "name": "tool_calls.0.function.name", "input": "tool_calls.0.function.arguments" },
+        { "when": { "tool_calls.1.type": "function" }, "role": "tool", "name": "tool_calls.1.function.name", "input": "tool_calls.1.function.arguments" },
+        { "when": { "tool_calls.2.type": "function" }, "role": "tool", "name": "tool_calls.2.function.name", "input": "tool_calls.2.function.arguments" },
+        { "when": { "tool_calls.3.type": "function" }, "role": "tool", "name": "tool_calls.3.function.name", "input": "tool_calls.3.function.arguments" },
+        { "when": { "tool_calls.4.type": "function" }, "role": "tool", "name": "tool_calls.4.function.name", "input": "tool_calls.4.function.arguments" },
+        { "when": { "tool_calls.5.type": "function" }, "role": "tool", "name": "tool_calls.5.function.name", "input": "tool_calls.5.function.arguments" },
+        { "when": { "tool_calls.6.type": "function" }, "role": "tool", "name": "tool_calls.6.function.name", "input": "tool_calls.6.function.arguments" },
+        { "when": { "tool_calls.7.type": "function" }, "role": "tool", "name": "tool_calls.7.function.name", "input": "tool_calls.7.function.arguments" },
+        { "when": { "role": "user" }, "role": "user", "text": "content" },
+        { "when": { "role": "assistant" }, "role": "assistant", "text": "content" },
+        { "when": { "role": "tool" }, "role": "tool", "name": "role", "input": "content" }
+      ]
+    }
+  ]
 }
