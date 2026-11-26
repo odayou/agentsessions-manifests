@@ -19,7 +19,9 @@
       },
       "session": {
         "id": "tool_calls.0.id",
-        "cwd": "tool_calls.0.function.arguments.path"
+        "cwd": "tool_calls.0.function.arguments.path",
+        "userFile": "assignment.md",
+        "userPattern": "^## \\[.*\\] 需求\\s*$"
       },
       "rules": [
         { "when": { "tool_calls.0.type": "function" }, "role": "tool", "name": "tool_calls.0.function.name", "input": "tool_calls.0.function.arguments" },
