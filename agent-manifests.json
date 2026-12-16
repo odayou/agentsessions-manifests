@@ -36,30 +36,6 @@
         { "when": { "role": "assistant" }, "role": "assistant", "text": "content" },
         { "when": { "role": "tool" }, "role": "tool", "name": "role", "input": "content" }
       ]
-    },
-    {
-      "manifestVersion": 1,
-      "id": "trae-harness",
-      "label": "Trae Harness",
-      "sourceFormat": "trae-harness-events-jsonl",
-      "engine": "jsonl",
-      "detect": {
-        "dirs": ["~/AppData/Local/Temp"]
-      },
-      "source": {
-        "root": "~/AppData/Local/Temp",
-        "ext": ".events.jsonl"
-      },
-      "session": {
-        "id": "wire.data.turn_id",
-        "title": "wire.data.user_message_context.parsed_query.0",
-        "model": "wire.data.user_message_context.model_info.display_model_name",
-        "ts": "wire.data.created_at"
-      },
-      "rules": [
-        { "when": { "wire.event_type": "metadata", "wire.data.metadata_status": "done" }, "role": "user", "text": "wire.data.user_message_context.parsed_query.0" },
-        { "when": { "wire.event_type": "plan_item" }, "role": "thinking", "text": ["wire.data.thought", "wire.data.reasoning_content"] }
-      ]
     }
   ]
 }
